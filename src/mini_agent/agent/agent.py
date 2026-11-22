@@ -19,7 +19,7 @@ class MiniAgent:
         self.policy = policy
         self.max_iterations = max_iterations
 
-    async def run_agent(self, user_message: str):
+    async def run_agent(self, user_message: str) -> AgentResult:
 
         tool_specs = [tool.spec for tool in self.registry.values()]
         messages = [

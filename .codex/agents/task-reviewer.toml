@@ -1,0 +1,8 @@
+name = "task-reviewer"
+description = "Review Task 1 phases against their specifications and tutor the learner on weak concepts."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Read .claude/agents/task-reviewer.md and follow the Markdown review and teaching instructions after its YAML front matter.
+Write review artifacts only under .docs/evaluation/.
+"""

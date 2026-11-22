@@ -21,10 +21,10 @@ The model only proposes a decision. Everything else (validation, permissions, ex
 | Runtime validates tool calls before execution | Done |
 | Model output protocol (decision parsing) | Done |
 | Ollama model adapter (structured output via JSON schema) | Done |
-| Policy enforcement | Not started (next) |
-| Agent loop | Not started |
+| Policy enforcement | Working, review items open |
+| Agent loop (decision, tool call, final answer) | Working, review items open |
+| HTTP API (FastAPI) | Done, review items open (live server checks pending) |
 | Context and state kept separate from tools | Not started |
-| HTTP API (FastAPI) | Not started |
 | Logging and metrics | Not started |
 | Automated tests | Not started |
 
@@ -37,10 +37,11 @@ The model only proposes a decision. Everything else (validation, permissions, ex
 | 3 | Runtime validation and tool execution | Done |
 | 4 | Model output protocol | Done |
 | 5 | Ollama model adapter | Done |
-| 6 | Policy enforcement and minimal agent loop | Next |
-| 7 | Bounded execution, context and state | Not started |
-| 8 | Evaluation, observability, reliability, HTTP API | Not started |
-| 9 | Interoperability and frameworks (only when needed) | Not started |
+| 6 | Policy enforcement and minimal agent loop | Working, review items open |
+| 7 | Bounded execution and HTTP API | Done, review items open |
+| 8 | Logging, observability and reliability | Next |
+| 9 | Context growth, result filtering, state | Not started |
+| 10 | Interoperability and frameworks (only when needed) | Not started |
 
 ## Concepts you will learn
 
@@ -78,13 +79,20 @@ ollama pull qwen3:4b
 uv sync
 ```
 
-There is no runnable entry point yet. It arrives in stage 8. Until then, the check scripts in `script/` run the pieces by hand.
+Start the HTTP server from the project root:
+
+```powershell
+uv run uvicorn mini_agent.api.app:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+The check scripts in `script/` run the pieces by hand.
 
 ## Known limitations
 
 - Local use only. No authentication, TLS or rate limiting.
 - The calculator is the only tool.
 - A small local model sometimes picks the wrong tool or answers wrongly.
-- Rejected model output can echo the rejected value in its error text. This must be fixed before the HTTP API is exposed.
+- Rejected model output can echo the rejected value in its error text. This must be fixed before the HTTP API is exposed beyond local use.
+- The phase 7 HTTP checks (live server with curl, concurrency and timeouts) are not yet walked through by hand.
 - The Ollama client is not yet hardened: `is_ready` can still raise on an unexpected response, and DEBUG logs contain prompts and raw responses.
 - No memory across requests and no streaming.
